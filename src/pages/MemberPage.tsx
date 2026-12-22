@@ -1,3 +1,4 @@
+import { MemberPortfolio } from '../components/MemberPortfolio';
 import {
   ArrowLeft,
   ArrowRight,
@@ -140,6 +141,10 @@ export function MemberPage() {
           </div>
         </div>
 
+        {member.portfolio ? (
+          <MemberPortfolio member={member} details={member.portfolio} />
+        ) : (
+          <>
         {/* 1. PERSONAL INTRODUCTION */}
         <section className="relative overflow-hidden border-b border-white/[0.08] py-16 sm:py-24">
           <div
@@ -703,6 +708,8 @@ export function MemberPage() {
           onClose={() => setLightbox(null)}
           onChangeIndex={() => {}}
         />
+          </>
+        )}
       </main>
     </PageTransition>
   );

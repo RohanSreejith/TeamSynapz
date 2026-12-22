@@ -134,7 +134,35 @@ export interface ExperienceItem {
   isPlaceholder: boolean;
 }
 
+export interface PortfolioEntry {
+  name: string;
+  date: string;
+  text: string;
+  media?: MediaAsset[];
+}
+
+export interface PortfolioDetails {
+  identities: string;
+  facts: string[];
+  stats: [string, string][];
+  prizeNote: string;
+  academicDetails: string;
+  about: string[];
+  strengths: string[];
+  skills: [string, string][];
+  events: (PortfolioEntry & {
+    result: string;
+    host: string;
+    prize?: string;
+    url?: string;
+    media: MediaAsset[];
+  })[];
+  otherEvents: string;
+  groups: { title: string; items: PortfolioEntry[] }[];
+}
+
 export interface MemberProfile {
+  portfolio?: PortfolioDetails;
   id: string;
   slug: string;
   index: string;
